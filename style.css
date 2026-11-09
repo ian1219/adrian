@@ -1082,6 +1082,49 @@ strong {
   height: auto;
 }
 
+/* A screenshot wrapped in a link opens the live site. */
+.shot-link {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.shot-link img {
+  transition: transform var(--dur-slow) var(--ease);
+}
+
+.shot-link::after {
+  content: "Visit site \2197";
+  position: absolute;
+  right: var(--s-3);
+  bottom: var(--s-3);
+  padding: var(--s-1) var(--s-3);
+  background: var(--text);
+  border-radius: var(--r-pill);
+  color: var(--bg);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+.shot-link:hover img,
+.shot-link:focus-visible img {
+  transform: scale(1.03);
+}
+
+.shot-link:hover::after,
+.shot-link:focus-visible::after {
+  opacity: 1;
+  transform: none;
+}
+
+.shot-link:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+
 .case-body {
   min-width: 0;
 }
@@ -1469,6 +1512,33 @@ strong {
 }
 
 /* ============================ 13. PROJECTS =============================== */
+/* Each group (learning kits, academic builds) is a labelled sub-section. */
+.builds-group + .builds-group {
+  margin-top: var(--s-8);
+}
+
+.builds-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+  margin-bottom: var(--s-5);
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.builds-title {
+  font-size: var(--t-xl);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.builds-note {
+  color: var(--text-3);
+  font-size: var(--t-xs);
+}
+
 .builds {
   display: grid;
   gap: var(--s-6);
@@ -1508,7 +1578,7 @@ strong {
   color: var(--text-3);
 }
 
-.build-body h3 {
+.build-title {
   font-size: var(--t-lg);
   font-weight: 600;
   margin-bottom: var(--s-3);
@@ -1520,24 +1590,56 @@ strong {
   margin-bottom: var(--s-4);
 }
 
-.build-learn {
-  margin-bottom: var(--s-5);
-  padding: var(--s-4);
+.build-summary {
+  color: var(--text-2);
+}
+
+/* "16 lessons", "36 questions"... as small pills that wrap cleanly. */
+.build-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-bottom: var(--s-4);
+}
+
+.build-stats li {
+  padding: var(--s-1) var(--s-3);
   background: var(--surface-2);
-  border-left: 2px solid var(--text);
-  border-radius: 0 var(--r-sm) var(--r-sm) 0;
-}
-
-.build-learn span {
-  display: block;
-  margin-bottom: var(--s-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
   color: var(--text-3);
+  font-size: var(--t-xs);
+  white-space: nowrap;
 }
 
-.build-learn p {
-  margin: 0;
+.build-stats strong {
+  color: var(--text);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Three short highlights per project. */
+.build-points {
+  display: grid;
+  gap: var(--s-2);
+  margin-bottom: var(--s-5);
+}
+
+.build-points li {
+  display: flex;
+  gap: var(--s-2);
   font-size: var(--t-sm);
   color: var(--text-2);
+  line-height: 1.45;
+}
+
+.build-points svg {
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  flex: none;
+  color: var(--text);
 }
 
 .build .tags {

@@ -242,5 +242,57 @@
   "img/Kaizen/sign-up.webp": {
     "width": 1600,
     "height": 900
+  },
+  "img/learning-kits/laravel-core.webp": {
+    "width": 1440,
+    "height": 900
+  },
+  "img/learning-kits/laravel-crud-api.webp": {
+    "width": 1440,
+    "height": 900
+  },
+  "img/learning-kits/laravel-fundamentals.webp": {
+    "width": 1440,
+    "height": 900
+  },
+  "img/learning-kits/laravel-pillars.webp": {
+    "width": 1440,
+    "height": 900
+  },
+  "img/learning-kits/logic-data-learning.webp": {
+    "width": 1440,
+    "height": 900
+  },
+  "img/learning-kits/logic-lesson.webp": {
+    "width": 1440,
+    "height": 900
+  },
+  "img/learning-kits/logic-playground.webp": {
+    "width": 1440,
+    "height": 900
+  },
+  "img/learning-kits/logic-problem-solving.webp": {
+    "width": 1440,
+    "height": 900
+  },
+  "img/learning-kits/logic-study-plan.webp": {
+    "width": 1440,
+    "height": 900
+  },
+  "img/learning-kits/react-cheatsheet.webp": {
+    "width": 1440,
+    "height": 900
+  },
+  "img/learning-kits/react-fundamentals.webp": {
+    "width": 1440,
+    "height": 900
+  },
+  "img/learning-kits/react-learn.webp": {
+    "width": 1440,
+    "height": 900
+  },
+  "img/learning-kits/react-playground.webp": {
+    "width": 1440,
+    "height": 900
   }
 }

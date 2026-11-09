@@ -23,13 +23,15 @@ Initial mobile load is ~220 KB over 8 requests.
 | `style.css` | Tokens → base → components, each with its own media queries |
 | `script.js` | Theme, mobile menu, scroll spy, dialogs, lightbox, copy-email |
 | `img/clients/` | Screenshots of the live production sites |
+| `img/learning-kits/` | Screenshots of the open-source learning kits |
 | `img/` | Project screenshots + `manifest.json` of intrinsic sizes |
 | `tools/to-webp.mjs` | One-off image pipeline (see below) |
 
 ## Page order
 
 Hero → Selected Production Work → Professional Impact → About → Skills →
-Work Process → Professional Experience → Personal Projects → Contact.
+Work Process → Professional Experience → Personal Projects (learning kits,
+then college projects) → Contact.
 
 ## Run locally
 
@@ -60,7 +62,8 @@ rm -rf node_modules
 ```
 
 The script converts every PNG/JPG under `img/` to WebP, deletes the source, and
-rewrites `img/manifest.json` with each file's final `width`/`height`. Copy those
+merges each file's final `width`/`height` into `img/manifest.json` (existing
+entries are kept). Copy those
 numbers onto the `<img>` tag so the layout does not shift while it loads.
 
 Original uncompressed PNGs live in `img-original/` (git-ignored) as a backup.
@@ -89,8 +92,14 @@ Original uncompressed PNGs live in `img-original/` (git-ignored) as a backup.
 
 - The Skills section lists only technologies actually used at work or during
   the degree. Do not pad it — a short accurate list is the point.
-- Ownership is labelled explicitly on every project: *Built from Scratch*,
-  *Maintained & Enhanced*, *Production System*, *Personal Project*.
+- Production work carries ownership badges: *Built from Scratch*,
+  *Maintained & Enhanced*, *Production System*. Personal work is grouped
+  under its own headings (*Learning kits*, *College projects*).
+- Personal project cards stay short: a one-line summary, stat pills, three
+  highlights, tags, actions. Stat numbers come from the live site or its
+  README, so update them when the project changes.
+- A screenshot with a live site is wrapped in `.shot-link` so clicking it
+  opens that site.
 
 **Components**
 
